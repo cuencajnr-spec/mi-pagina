@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>💌 Mensaje para Josselyn 💌</title>
+    <style>
+        body {
+            background-color: #ffe6f2;
+            font-family: "Comic Sans MS", Arial, sans-serif;
+            color: #333;
+            padding: 30px;
+        }
+        #namePrompt {
+            text-align: center;
+            margin-top: 100px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #ff99cc;
+            width: 220px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #enterBtn {
+            background-color: #ff66b2;
+            color: white;
+        }
+        #likeBtn {
+            background-color: #ff3399;
+            color: white;
+        }
+        #dislikeBtn {
+            background-color: #ccc;
+            color: black;
+        }
+        .container {
+            display: none;
+            background-color: #fff0f5;
+            border: 2px solid #ff99cc;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 750px;
+            margin: 40px auto;
+            box-shadow: 0 0 15px #ffb6c1;
+        }
+        h1 {
+            text-align: center;
+            color: #ff3399;
+        }
+        p {
+            line-height: 1.7;
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .decor {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .decor img {
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+        }
+        #feedbackResult {
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="namePrompt">
+        <h2>💝 Ingresa tu nombre para ver el mensaje 💝</h2>
+        <input type="text" id="nameInput" placeholder="Escribe tu nombre">
+        <button id="enterBtn" onclick="checkName()">Entrar</button>
+        <p id="errorMsg" style="color:red;"></p>
+    </div>
+
+    <div class="container" id="messageContainer">
+        <h1>💌 Para Josselyn 💌</h1>
+
+        <div class="decor">
+            <img src="https://i.imgur.com/qm0I6xN.png" alt="regalo">
+            <img src="https://i.imgur.com/TaJ5aGj.png" alt="corazon">
+            <img src="https://i.imgur.com/qm0I6xN.png" alt="regalo">
+            <img src="https://i.imgur.com/TaJ5aGj.png" alt="corazon">
+        </div>
+
+        <p>Desde que te conocí, nunca imaginé que llegarías a ser alguien tan importante para mí. Al principio ni siquiera pensaba que te iba a conocer, y ahora no hay un solo día en que no piense en ti. Eres la mujer más hermosa de todas. Pero lo que más me atrae de ti no es solo tu belleza, sino tu forma de ser: esa locura tan divertida que te hace única, ese pelo rizado que se ve hermoso sin importar el peinado, esos ojitos que brillan como si contaran mil historias, y esa carita tan tierna que tienes siempre logra sacarme una sonrisa. Y no olvidemos tus cachetitos hermosos y lindos. Todavía no entiendo cómo no estás en el libro de las siete maravillas del mundo, porque de verdad para mí tú deberías estarlo. Incluso en los días más aburridos del colegio, solo con pensar en ti, el día se vuelve diferente, más alegre y especial.</p>
+
+        <p>Todas las frases y poemas que te he dedicado siempre fueron reales, siempre apuntaban hacia ti. Lo lamento si en algunos casos no te los enviaba o no te los escribía, pero era porque pensaba que quizás era un poco molesto para ti y no quería incomodarte. Por eso a veces no te enviaba más.</p>
+
+        <p>Sé que me equivoqué al no darte nada por tu cumpleaños ni felicitarte en un día tan especial. Pensé que sería mejor hacerlo en persona, entregándote un regalo, pero no pude. No fui lo suficientemente valiente para hacerlo; tenía miedo de que el regalo no fuera suficiente para ti. Por un momento me sentí un poco tonto por no lograrlo, porque realmente quería que ese día fuera tan especial para ti como tú lo eres para mí.</p>
+
+        <p>Quizás no soy alguien que tenga mucho en sí, pero doy lo mejor de mí. No sé por qué pasa, pero cada vez que me pides algo, siempre termino diciendo que sí. No es que no quiera, pero juro que eres tú o es tu voz la que hace que cambie de opinión. Es como si tuvieras un hechizo o algo, y la verdad no me molesta para nada. Solo quería que supieras que, aunque a veces me quede callado o no haga las cosas perfectas, siempre te presto atención y me alegra cada momento contigo, incluso en las cosas más simples. Porque contigo todo se siente diferente, más especial, como si todo cobrara sentido solo por tenerte cerca.</p>
+
+        <div class="decor">
+            <img src="https://i.imgur.com/qm0I6xN.png" alt="regalo">
+            <img src="https://i.imgur.com/TaJ5aGj.png" alt="corazon">
+            <img src="https://i.imgur.com/qm0I6xN.png" alt="regalo">
+            <img src="https://i.imgur.com/TaJ5aGj.png" alt="corazon">
+        </div>
+
+        <h3 style="text-align:center;">¿Te gustó el mensaje? 💕</h3>
+        <div style="text-align:center;">
+            <button id="likeBtn" onclick="giveFeedback('Sí, me gustó 💖')">Sí ❤️</button>
+            <button id="dislikeBtn" onclick="giveFeedback('No 😢')">No</button>
+        </div>
+        <p id="feedbackResult"></p>
+    </div>
+
+    <script>
+        function checkName() {
+            var name = document.getElementById('nameInput').value.trim().toLowerCase();
+            if (name === 'josselyn') {
+                document.getElementById('namePrompt').style.display = 'none';
+                document.getElementById('messageContainer').style.display = 'block';
+            } else {
+                document.getElementById('errorMsg').innerHTML = '❌ Lo siento, Intente de nuevo para ver este mensaje.';
+            }
+        }
+
+        function giveFeedback(response) {
+            document.getElementById('feedbackResult').innerHTML = 'Tu respuesta fue: ' + response;
+            alert('Josselyn respondió: ' + response);
+        }
+    </script>
+
+</body>
+</html>
